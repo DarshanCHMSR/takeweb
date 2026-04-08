@@ -7,7 +7,7 @@ void main() {
   testWidgets('renders the posts app shell', (WidgetTester tester) async {
     await tester.pumpWidget(const MyApp());
 
-    expect(find.text('Posts'), findsOneWidget);
     expect(find.byType(AppBar), findsOneWidget);
+    expect(find.byType(CircularProgressIndicator), findsOneWidget);
   });
 }

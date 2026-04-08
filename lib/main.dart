@@ -12,7 +12,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = ColorScheme.fromSeed(
-      seedColor: const Color(0xFF2457F5),
+      seedColor: const Color(0xFF0F766E),
       brightness: Brightness.light,
     );
 
@@ -22,16 +22,16 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         useMaterial3: true,
         colorScheme: colorScheme,
-        scaffoldBackgroundColor: const Color(0xFFF6F8FC),
+        scaffoldBackgroundColor: const Color(0xFFF4F7F7),
         appBarTheme: AppBarTheme(
-          backgroundColor: colorScheme.surface,
+          backgroundColor: Colors.transparent,
           foregroundColor: colorScheme.onSurface,
           centerTitle: false,
           elevation: 0,
         ),
         cardTheme: CardThemeData(
           color: colorScheme.surface,
-          elevation: 0,
+          elevation: 1,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(20),
           ),

@@ -12,14 +12,26 @@ class ApiService {
   final http.Client _client;
   final bool _ownsClient;
 
-  static const String _baseUrl = 'https://jsonplaceholder.typicode.com';
+  static final Uri _postsUri = Uri.https(
+    'jsonplaceholder.typicode.com',
+    '/posts',
+  );
 
   Future<List<Post>> fetchPosts() async {
-    final response = await _client.get(Uri.parse('$_baseUrl/posts'));
+    final response = await _client
+        .get(
+          _postsUri,
+          headers: const {
+            'Accept': 'application/json',
+            'User-Agent': 'takeweb_demo/1.0',
+          },
+        )
+        .timeout(const Duration(seconds: 15));
 
     if (response.statusCode != 200) {
       throw ApiException(
-        'Failed to load posts. Status code: ${response.statusCode}',
+        'Failed to load posts. Status code: ${response.statusCode}. '
+        'Response: ${response.body}',
       );
     }
 
