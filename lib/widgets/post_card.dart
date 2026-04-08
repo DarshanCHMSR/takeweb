@@ -40,7 +40,7 @@ class PostCard extends StatelessWidget {
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.05),
             blurRadius: 24,
-            offset: const Offset(0, 10),
+            offset: const Offset(0, 8),
           ),
         ],
       ),
@@ -54,6 +54,15 @@ class PostCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                Container(
+                  height: 4,
+                  width: 56,
+                  decoration: BoxDecoration(
+                    color: colorScheme.primary,
+                    borderRadius: BorderRadius.circular(999),
+                  ),
+                ),
+                const SizedBox(height: 16),
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -124,6 +133,7 @@ class _MetaChip extends StatelessWidget {
       visualDensity: VisualDensity.compact,
       side: BorderSide(color: Colors.grey.shade200),
       backgroundColor: Colors.white,
+      padding: const EdgeInsets.symmetric(horizontal: 6),
       labelStyle: Theme.of(context).textTheme.labelMedium?.copyWith(
             fontWeight: FontWeight.w600,
           ),
